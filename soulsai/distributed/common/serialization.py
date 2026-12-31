@@ -43,4 +43,5 @@ def deserialize(data: bytes) -> TensorDict:
     assert isinstance(data, bytes), f"Expected bytes, got {type(data)}."
     buff = io.BytesIO(data)
     buff.seek(0)
-    return torch.load(buff)
+    # The safe loader is too slow for the sample throughput. Data must come from trusted nodes only
+    return torch.load(buff, weights_only=False)

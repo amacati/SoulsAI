@@ -57,7 +57,7 @@ ppo:
   buffer:
     type: TrajectoryBuffer
     kwargs:
-      n_trajectories: 2
+      n_trajectories: 1
       n_samples: 2048
       device: cuda
 

@@ -13,7 +13,7 @@ from gymnasium.wrappers import (
 )
 
 from soulsai.wrappers.atari import AtariExpandImage
-from soulsai.wrappers.common import CenterCropFrames, MaterializeFrames, ReorderChannels
+from soulsai.wrappers.common import CenterCropFrames, ReorderChannels
 from soulsai.wrappers.tensordict_wrapper import TensorDictWrapper
 
 # Docker containers for testing don't install soulsgym. Wrappers that depend on it are only imported
@@ -27,7 +27,6 @@ except ModuleNotFoundError:
 
 __all__ = [
     "ReorderChannels",
-    "MaterializeFrames",
     "ResizeObservation",
     "FrameStackObservation",
     "AtariPreprocessing",

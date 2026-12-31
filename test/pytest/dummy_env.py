@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 import gymnasium
+from gymnasium import spaces
 
 
 class IudexDummyEnv(gymnasium.Env):
@@ -20,6 +21,25 @@ class IudexDummyEnv(gymnasium.Env):
 
     path = Path(__file__).parent / "data" / "iudex_env_reference_input.json"
     step_size = 0.1
+    observation_space = spaces.Dict(
+        {
+            "phase": spaces.Discrete(2, start=1),
+            "player_hp": spaces.Box(0, 454),
+            "player_max_hp": spaces.Discrete(1, start=454),
+            "player_sp": spaces.Box(0, 95),
+            "player_max_sp": spaces.Discrete(1, start=95),
+            "boss_hp": spaces.Box(0, 1037),
+            "boss_max_hp": spaces.Discrete(1, start=1037),
+            "player_pose": spaces.Box(-1000, 1000, shape=(4,)),
+            "boss_pose": spaces.Box(-1000, 1000, shape=(4,)),
+            "camera_pose": spaces.Box(-1000, 1000, shape=(6,)),
+            "player_animation": spaces.Discrete(50),
+            "player_animation_duration": spaces.Box(0, 10),
+            "boss_animation": spaces.Discrete(40),
+            "boss_animation_duration": spaces.Box(0, 10),
+            "lock_on": spaces.Discrete(2),
+        }
+    )
 
     def __init__(self):
         """Load the data from the json file and initialize environment helpers."""

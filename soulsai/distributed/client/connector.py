@@ -236,6 +236,9 @@ class DQNConnector:
             socket_keepalive=True,
             socket_keepalive_options={socket.TCP_KEEPIDLE: 10, socket.TCP_KEEPINTVL: 60},
         )
+        # The server uploads the transforms after the model, so both are available once they exist
+        while not red.exists("transforms_state_dict"):
+            time.sleep(0.1)
         update_event.set()  # Ensure load on first start up
         while not stop_event.is_set():
             if not update_event.wait(1):
@@ -517,6 +520,8 @@ class PPOConnector:
                 time.sleep(0.01)
                 continue
             break
+        if self.shutdown.is_set():
+            return
         if not msg:
             raise ServerTimeoutError(f"Timeout of {timeout}s exceeded during synchronization")
         model_state_dict = deserialize(self.red.get("model_state_dict"))

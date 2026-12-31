@@ -2,15 +2,10 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 import einops
 import numpy as np
 from gymnasium import Env, ObservationWrapper
 from gymnasium.spaces import Box
-
-if TYPE_CHECKING:
-    from gymnasium.wrappers.frame_stack import LazyFrames
 
 
 class ReorderChannels(ObservationWrapper):
@@ -51,35 +46,6 @@ class ReorderChannels(ObservationWrapper):
             The observation with reordered channels.
         """
         return einops.rearrange(observation, self.reorder_pattern)
-
-
-class MaterializeFrames(ObservationWrapper):
-    """Wrapper that materializes lazy frames.
-
-    Frame stacking wrappers in gymnasium use a custom class LazyFrames to store the observations to
-    save memory. However, lazy frames are not compatible with some libraries such as einops.
-    Furthermore, soulsai must materialize all observations as tensors for serialization. This
-    wrapper undoes the lazy frame conversion.
-    """
-
-    def __init__(self, env: Env):
-        """Initialize the wrapper.
-
-        Args:
-            env: The environment to wrap.
-        """
-        super().__init__(env)
-
-    def observation(self, observation: LazyFrames) -> np.ndarray:
-        """Materialize the lazy frames.
-
-        Args:
-            observation: The lazy frames to materialize.
-
-        Returns:
-            The materialized frames as a numpy array.
-        """
-        return np.array(observation)
 
 
 class CenterCropFrames(ObservationWrapper):
