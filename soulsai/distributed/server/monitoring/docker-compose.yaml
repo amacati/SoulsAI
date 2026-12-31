@@ -1,6 +1,6 @@
 services:
   prometheus:
-    image: prom/prometheus:v2.39.1
+    image: prom/prometheus:v3.17.0
     volumes:
       - ./prometheus:/etc/prometheus
       - prometheus-data:/prometheus
@@ -11,7 +11,7 @@ services:
       - monitoring_net
 
   grafana:
-    image: grafana/grafana:10.2.0
+    image: grafana/grafana:13.4.1
     restart: unless-stopped
     volumes:
       - ./grafana/datasources:/etc/grafana/provisioning/datasources

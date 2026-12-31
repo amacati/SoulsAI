@@ -1,14 +1,12 @@
-FROM pytorch/pytorch:2.0.1-cuda11.7-cudnn8-runtime
+FROM python:3.14-slim
 RUN apt-get update
-RUN apt-get install build-essential -y
+# Box2D has no wheel for Python 3.14 and is built from source
+RUN apt-get install build-essential swig -y
 WORKDIR /home
 # Cache requirements install
 COPY test/ppo/requirements.txt /home/requirements.txt
 RUN pip install -r /home/requirements.txt
 RUN rm /home/requirements.txt
-RUN apt update
-RUN apt install swig -y
-RUN pip install box2d-py
 COPY . /home/SoulsAI
 # Remove all secret files from the container
 RUN find /home/SoulsAI -type f -name '*.secret' -delete

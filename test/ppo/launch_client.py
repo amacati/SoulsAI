@@ -1,4 +1,4 @@
-"""Launch script for the test version of the PPO training client compatible with LunarLander-v2."""
+"""Launch script for the test version of the PPO training client compatible with LunarLander-v3."""
 
 from pathlib import Path
 

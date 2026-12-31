@@ -5,8 +5,12 @@ Some environments require additional data preprocessing steps to make them compa
 the configuration file of a training run.
 """
 
-from gymnasium.wrappers import AtariPreprocessing, FrameStack, ResizeObservation
-from gymnasium.wrappers.gray_scale_observation import GrayScaleObservation
+from gymnasium.wrappers import (
+    AtariPreprocessing,
+    FrameStackObservation,
+    GrayscaleObservation,
+    ResizeObservation,
+)
 
 from soulsai.wrappers.atari import AtariExpandImage
 from soulsai.wrappers.common import CenterCropFrames, MaterializeFrames, ReorderChannels
@@ -25,11 +29,11 @@ __all__ = [
     "ReorderChannels",
     "MaterializeFrames",
     "ResizeObservation",
-    "FrameStack",
+    "FrameStackObservation",
     "AtariPreprocessing",
     "AtariExpandImage",
     "CenterCropFrames",
-    "GrayScaleObservation",
+    "GrayscaleObservation",
     "TensorDictWrapper",
 ]
 if soulsgym_installed:

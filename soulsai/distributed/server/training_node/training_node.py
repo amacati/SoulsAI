@@ -49,16 +49,7 @@ class TrainingNode(ABC):
         # https://discuss.pytorch.org/t/training-time-gets-slower-and-slower-on-cpu/145483
         # torch.set_flush_denormal(True)
         self.np_random = np.random.default_rng()  # https://numpy.org/neps/nep-0019-rng-policy.html
-        # Switch to spawn method for multiprocessing
-        cxt = mp.get_context()
-        if not isinstance(cxt, mp.context.SpawnContext):
-            logger.warning(
-                (
-                    f"Multiprocessing context already set to {type(cxt)}. Trying to force  spawn "
-                    "method..."
-                )
-            )
-            mp.set_start_method("spawn", force=True)
+        mp.set_start_method("spawn", force=True)  # CUDA requires spawned processes
         self._shutdown = mp.Event()
         self._lock = mp.Lock()
         # Create unique directory for saves

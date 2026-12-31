@@ -94,7 +94,7 @@ Since stability is a major issue when training with SoulsGym environments and tr
 ![Grafana Live Monitoring](docs/img/grafana_1.png)
 
 ## Testing the framework
-You can also easily test the full framework on a local machine by running dockerized clients with the LunarLander-v2 environment. The testing suite includes PPO and DQN. Algorithms can again be tailored by placing a *config.yaml* file in the [PPO](test/ppo/) or [DQN](test/dqn) test folder, respectively. The full framework can then be launched from the docker compose files in these folders. Note that you can scale clients directly by running multiple instances of the client container, e.g. for 2 clients training with DQN:
+You can also easily test the full framework on a local machine by running dockerized clients with the LunarLander-v3 environment. The testing suite includes PPO and DQN. Algorithms can again be tailored by placing a *config.yaml* file in the [PPO](test/ppo/) or [DQN](test/dqn) test folder, respectively. The full framework can then be launched from the docker compose files in these folders. Note that you can scale clients directly by running multiple instances of the client container, e.g. for 2 clients training with DQN:
 
 ```console
 user@pc:~/SoulsAI/test/dqn$ docker compose up --scale client_node=2

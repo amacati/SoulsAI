@@ -46,7 +46,7 @@ dqn:
       grad_clip: 5.
       q_clip: 50
       tau: 0.001  # For soft target update
-      device: cpu
+      device: cuda
 
   network:
     type: CNNDistributionalDQN # CNNDistributionalDQN

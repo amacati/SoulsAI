@@ -17,7 +17,6 @@ from tensordict import TensorDict, set_lazy_legacy
 from torch import Tensor
 
 if TYPE_CHECKING:
-    from gymnasium.experimental.vector import VectorEnv as ExpVectorEnv
     from gymnasium.vector import VectorEnv
 
 logger = logging.getLogger(__name__)
@@ -32,9 +31,7 @@ class TensorDictWrapper(Wrapper):
     wrapper is a no-op. Observations are always converted to Tensors on the training device.
     """
 
-    def __init__(
-        self, env: VectorEnv | ExpVectorEnv | Env, device: torch.device = torch.device("cpu")
-    ):
+    def __init__(self, env: VectorEnv | Env, device: torch.device = torch.device("cpu")):
         """Initialize the wrapper.
 
         Args:
